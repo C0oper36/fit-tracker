@@ -60,9 +60,11 @@ const nowMs = () => Date.now();
 function formatUpperHeaderDate(iso: string): { kicker: string; isToday: boolean } {
   const [y, m, d] = iso.split('-').map(Number);
   return {
-    kicker: new Date(y, m - 1, d)
-      .toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
-      .toUpperCase(),
+    kicker: new Date(y, m - 1, d).toLocaleDateString('zh-CN', {
+      month: 'long',
+      day: 'numeric',
+      weekday: 'long',
+    }),
     isToday: iso === getTodayIsoDate(),
   };
 }

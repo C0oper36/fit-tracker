@@ -127,7 +127,7 @@ export function BottomNav({ onOpenQuickActions, onDirectAction }: BottomNavProps
                   >
                     <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span className="text-xs sm:text-sm font-medium truncate">
-                      Search for a food
+                      搜索食物或菜品
                     </span>
                   </button>
 
@@ -155,7 +155,7 @@ export function BottomNav({ onOpenQuickActions, onDirectAction }: BottomNavProps
                     >
                       <ScanBarcode className="w-4 h-4" aria-hidden="true" />
                       <span className="hidden sm:inline text-[11px] font-medium">
-                        Barcode
+                        扫码
                       </span>
                     </button>
                     <button

@@ -90,7 +90,7 @@ export function HabitsAnalyticsGrid({
           <Link href="/log" className="min-w-0 rounded-xl bg-card border border-border p-3.5 sm:p-4 flex flex-col justify-between gap-4 tactile-press macro-card-interactive group">
             <div>
               <div className="text-sm font-semibold text-foreground">Calories</div>
-              <div className="text-xs text-muted-foreground">Today</div>
+              <div className="text-xs text-muted-foreground">今日</div>
             </div>
             <div className="relative w-full h-3 rounded-sm bg-[var(--surface-track)] overflow-hidden">
               <motion.div
@@ -209,7 +209,7 @@ export function HabitsAnalyticsGrid({
           <Link href="/trends" className="min-w-0 rounded-xl bg-card border border-border p-3.5 sm:p-4 flex flex-col justify-between gap-3.5 tactile-press macro-card-interactive group">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-foreground truncate">7-Day Pace</div>
+                <div className="text-sm font-semibold text-foreground truncate">7 天趋势</div>
                 <div className="text-xs text-muted-foreground truncate tabular-nums">
                   {loggedWeeklyCount > 0 ? `${loggedWeeklyCount}/7 days logged` : 'No days logged yet'}
                 </div>
@@ -250,9 +250,9 @@ export function HabitsAnalyticsGrid({
 
             <div className="grid grid-cols-3 gap-2.5 tabular-nums pt-0.5">
               {[
-                { label: 'Protein', avg: avg7dProtein, target: Math.max(1, summary.protein.target), color: 'var(--macro-protein)' },
-                { label: 'Fat', avg: avg7dFat, target: Math.max(1, summary.fat.target), color: 'var(--macro-fat)' },
-                { label: 'Carbs', avg: avg7dCarbs, target: Math.max(1, summary.carbs.target), color: 'var(--macro-carbs)' },
+                { label: '蛋白质', avg: avg7dProtein, target: Math.max(1, summary.protein.target), color: 'var(--macro-protein)' },
+                { label: '脂肪', avg: avg7dFat, target: Math.max(1, summary.fat.target), color: 'var(--macro-fat)' },
+                { label: '碳水', avg: avg7dCarbs, target: Math.max(1, summary.carbs.target), color: 'var(--macro-carbs)' },
               ].map((m) => {
                 const pct = Math.min(100, Math.round((m.avg / m.target) * 100));
                 return (
@@ -276,7 +276,7 @@ export function HabitsAnalyticsGrid({
               <span className="font-semibold text-foreground truncate">
                 {loggedWeeklyCount > 0 ? `${avg7dCalories.toLocaleString()} kcal/day avg` : 'Log meals to track pace'}
               </span>
-              <span className="text-[11px] text-muted-foreground shrink-0">Avg target {avg7dTarget.toLocaleString()}</span>
+              <span className="text-[11px] text-muted-foreground shrink-0">日均目标 {avg7dTarget.toLocaleString()}</span>
             </div>
           </Link>
         </div>

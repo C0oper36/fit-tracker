@@ -87,7 +87,7 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
   const arcSpan = circumference * (240 / 360);
   const activeSpan = arcSpan * (Math.min(100, Math.max(0, calories.percent)) / 100);
   const centerPrimaryText = formatMetricVal(calories, mode);
-  const centerSubLabel = mode === 'consumed' ? 'Consumed' : calories.overTarget ? 'Surplus' : 'Remaining';
+  const centerSubLabel = mode === 'consumed' ? '已摄入' : calories.overTarget ? '超出' : '剩余';
 
   const days =
     weeklyDays.length > 0
@@ -131,7 +131,7 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
     >
       <div className="flex items-center justify-between gap-2 min-w-0">
         <h2 className="flex-1 text-base font-bold tracking-tight text-foreground truncate min-w-0">
-          {heroView === 'daily' ? 'Daily Nutrition' : 'Nutrition & Targets'}
+          {heroView === 'daily' ? '今日营养摄入' : '7 天营养与目标'}
         </h2>
         <SegmentedControl
           role="tablist"
@@ -141,8 +141,8 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
           className="bg-surface-sub p-0.5 shrink-0"
           buttonClassName="px-2.5 py-1 text-xs sm:text-[11px]"
           options={[
-            { value: 'daily', id: 'hero-daily-tab', label: 'Today' },
-            { value: 'weekly', id: 'hero-weekly-tab', label: '7-Day' },
+            { value: 'daily', id: 'hero-daily-tab', label: '今日' },
+            { value: 'weekly', id: 'hero-weekly-tab', label: '7天' },
           ]}
         />
       </div>
@@ -166,7 +166,7 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
                 />
               </div>
               <div className="text-xs font-medium text-muted-foreground mt-0.5">
-                {calories.overTarget ? 'Surplus' : 'Remaining'}
+                {calories.overTarget ? '超出' : '剩余'}
               </div>
             </div>
 
@@ -202,19 +202,19 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
               <div className="hero-flank-value font-bold tabular-nums text-foreground truncate">
                 <AnimatedNumber value={calories.target} />
               </div>
-              <div className="text-xs font-medium text-muted-foreground mt-0.5">Target</div>
+              <div className="text-xs font-medium text-muted-foreground mt-0.5">目标</div>
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-2 sm:gap-3.5 min-w-0">
-            <MacroColumnBar label="Protein" metric={protein} fillVar="var(--macro-protein)" mode={mode} delay={0.08} />
-            <MacroColumnBar label="Fat" metric={fat} fillVar="var(--macro-fat)" mode={mode} delay={0.16} />
-            <MacroColumnBar label="Carbs" metric={carbs} fillVar="var(--macro-carbs)" mode={mode} delay={0.24} />
+            <MacroColumnBar label="蛋白质" metric={protein} fillVar="var(--macro-protein)" mode={mode} delay={0.08} />
+            <MacroColumnBar label="脂肪" metric={fat} fillVar="var(--macro-fat)" mode={mode} delay={0.16} />
+            <MacroColumnBar label="碳水" metric={carbs} fillVar="var(--macro-carbs)" mode={mode} delay={0.24} />
           </div>
 
           <div className="flex items-center justify-center text-xs text-muted-foreground tabular-nums">
             <span>
-              Fiber: <strong className="font-semibold text-[var(--macro-fiber)]">{formatMetricVal(fiber, mode)}</strong> / {fiber.target.toLocaleString()}g
+              膳食纤维: <strong className="font-semibold text-[var(--macro-fiber)]">{formatMetricVal(fiber, mode)}</strong> / {fiber.target.toLocaleString()}g
             </span>
           </div>
         </div>
@@ -287,8 +287,8 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
           className="bg-surface-sub p-1"
           buttonClassName="px-4 py-2 sm:py-1.5 text-xs"
           options={[
-            { value: 'consumed', label: 'Consumed' },
-            { value: 'remaining', label: 'Remaining' },
+            { value: 'consumed', label: '已摄入' },
+            { value: 'remaining', label: '剩余' },
           ]}
         />
       </div>
