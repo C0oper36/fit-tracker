@@ -8,6 +8,7 @@ import { AnimatePresence } from "motion/react";
 import { Lock, Monitor, Moon, Plus, ScanBarcode, Search, Settings, ShieldCheck, Sparkles, Sun, X } from "lucide-react";
 import { BottomNav } from "./bottom-nav";
 import { DesktopSidebar } from "./desktop-sidebar";
+import { LocaleSwitcher } from "./locale-switcher";
 import { QuickActionDock, QuickActionType } from "./quick-action-dock";
 import { UndoToast } from "./undo-toast";
 import { CommandPalette } from "./command-palette";
@@ -348,16 +349,19 @@ export function AppShell({ children, onQuickAction }: AppShellProps) {
             </span>
           </Link>
 
-          {!isSettingsRoute && (
-            <Link
-              href="/settings"
-              onClick={() => triggerHaptic(8)}
-              aria-label="Settings"
-              className="touch-target tactile-press w-9 h-9 rounded-lg liquid-pill-glass flex items-center justify-center text-muted-foreground hover:text-foreground"
-            >
-              <Settings className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          )}
+          <div className="flex items-center gap-2">
+            <LocaleSwitcher compact />
+            {!isSettingsRoute && (
+              <Link
+                href="/settings"
+                onClick={() => triggerHaptic(8)}
+                aria-label="Settings"
+                className="touch-target tactile-press w-9 h-9 rounded-lg liquid-pill-glass flex items-center justify-center text-muted-foreground hover:text-foreground"
+              >
+                <Settings className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
         </header>
 
         {syncAuthLocked && !isLocalOnly && <SyncAuthModal />}

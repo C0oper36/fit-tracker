@@ -8,6 +8,7 @@ import { RuntimeConfigProvider } from "@/components/config/runtime-config-provid
 import { isServerLocalOnlyEnv } from "@/lib/config/local-only";
 import { MotionRoot } from "@/components/motion/motion-primitives";
 import { RouteDirectionProvider } from "@/components/motion/route-direction-context";
+import { AutoTranslateProvider } from "@/lib/i18n/auto-translate";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -79,7 +80,9 @@ export default function RootLayout({
               <RouteDirectionProvider>
                 <PwaRegister />
                 <VisualViewportSync />
-                <AppBootGate>{children}</AppBootGate>
+                <AutoTranslateProvider>
+                  <AppBootGate>{children}</AppBootGate>
+                </AutoTranslateProvider>
               </RouteDirectionProvider>
             </MotionRoot>
           </RuntimeConfigProvider>

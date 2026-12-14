@@ -20,7 +20,8 @@ import {
   StaggerItem,
 } from "@/components/motion/motion-primitives";
 import { triggerHaptic } from "@/lib/motion";
-import { ArrowLeft, Moon, ShieldCheck, Database } from "lucide-react";
+import { ArrowLeft, Moon, ShieldCheck, Database, Languages } from "lucide-react";
+import { LocaleSwitcher } from "@/components/shell/locale-switcher";
 
 type SettingsSectionTab = "targets" | "integrations" | "data";
 
@@ -125,6 +126,29 @@ export default function SettingsPage() {
               activeTab === "targets" ? "hidden lg:grid" : "grid"
             }`}
           >
+            <section
+              className={`bg-card border border-border rounded-xl p-4 sm:p-5 space-y-3 md:col-span-2 lg:col-span-1 ${
+                activeTab === "integrations" || activeTab === "data" ? "block" : "hidden lg:block"
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-[var(--macro-calories)]/15 text-[var(--macro-calories)] flex items-center justify-center shrink-0">
+                    <Languages className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="text-sm font-semibold text-foreground tracking-tight">
+                      界面语言 / Language
+                    </h2>
+                    <p className="text-xs text-muted-foreground">
+                      实时切换全应用简体中文 / English
+                    </p>
+                  </div>
+                </div>
+                <LocaleSwitcher />
+              </div>
+            </section>
+
             <section
               className={`bg-card border border-border rounded-xl p-4 sm:p-5 space-y-3 md:col-span-2 lg:col-span-1 ${
                 activeTab === "data" ? "block" : "hidden lg:block"

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useLoggerStore } from "@/stores/logger-store";
 import { triggerHaptic } from "@/lib/motion";
+import { LocaleSwitcher } from "./locale-switcher";
 import type { QuickActionType } from "./quick-action-dock";
 
 export interface DesktopSidebarProps {
@@ -156,17 +157,19 @@ export function DesktopSidebar({
       </div>
 
       {/* Quiet Footer */}
-      <button
-        type="button"
-        onClick={() => {
-          triggerHaptic(6);
-          setCommandPaletteOpen(true);
-        }}
-        className="border-t border-border px-4 py-3 text-[11px] text-muted-foreground hover:text-foreground flex items-center justify-between transition-colors"
-      >
-        <span>Local-first PWA</span>
-        <span className="font-mono text-[10px] text-muted-foreground/80">⌘K</span>
-      </button>
+      <div className="border-t border-border px-3 py-2.5 flex items-center justify-between gap-2">
+        <LocaleSwitcher compact />
+        <button
+          type="button"
+          onClick={() => {
+            triggerHaptic(6);
+            setCommandPaletteOpen(true);
+          }}
+          className="text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1.5 px-2 py-1 rounded-md hover:bg-surface-elevated transition-colors"
+        >
+          <span>⌘K</span>
+        </button>
+      </div>
     </aside>
   );
 }
