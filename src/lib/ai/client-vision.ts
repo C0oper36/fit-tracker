@@ -105,7 +105,7 @@ async function callOpenAiCompatibleVision(
     model: cfg.model.trim(),
     messages: [{ role: 'user', content }],
     temperature: 0.1,
-    max_tokens: 2400,
+    max_tokens: 4096,
   };
 
   const res = await fetch(endpoint, {
@@ -126,18 +126,39 @@ async function callOpenAiCompatibleVision(
   }
 
   const json = (await res.json()) as {
-    choices?: Array<{ message?: { content?: string | Array<{ text?: string }> } }>;
+    choices?: Array<{
+      message?: {
+        content?: string | Array<{ text?: string }>;
+        reasoning_content?: string;
+      };
+      finish_reason?: string;
+    }>;
     error?: { message?: string };
   };
   if (json.error?.message) {
     throw new Error(json.error.message);
   }
-  const msgContent = json.choices?.[0]?.message?.content;
-  if (typeof msgContent === 'string') return msgContent;
-  if (Array.isArray(msgContent)) {
-    return msgContent.map((c) => c.text ?? '').join('\n');
+  const msg = json.choices?.[0]?.message;
+  const msgContent = msg?.content;
+  let text = '';
+  if (typeof msgContent === 'string') {
+    text = msgContent.trim();
+  } else if (Array.isArray(msgContent)) {
+    text = msgContent.map((c) => c.text ?? '').join('\n').trim();
   }
-  throw new Error('模型返回内容为空，请检查所选模型是否支持图像识别。');
+  if (!text && typeof msg?.reasoning_content === 'string') {
+    const braceIdx = msg.reasoning_content.lastIndexOf('{"items"');
+    if (braceIdx !== -1) {
+      text = msg.reasoning_content.slice(braceIdx).trim();
+    }
+  }
+  if (!text) {
+    const finishReason = json.choices?.[0]?.finish_reason ?? 'unknown';
+    throw new Error(
+      `模型返回内容为空（模型：${cfg.model}，finish_reason：${finishReason}）。若为思考型模型或不支持识图，建议改用「智谱 glm-4v-flash」或「通义千问 qwen-vl-plus」。`
+    );
+  }
+  return text;
 }
 
 async function callGeminiVision(

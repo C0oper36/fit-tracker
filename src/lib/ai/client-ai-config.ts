@@ -3,6 +3,7 @@ import * as React from 'react';
 export type ClientAiProviderId =
   | 'zhipu'
   | 'qwen'
+  | 'deepseek'
   | 'doubao'
   | 'siliconflow'
   | 'gemini'
@@ -42,6 +43,17 @@ export const CLIENT_AI_PRESETS: Record<ClientAiProviderId, ClientAiProviderPrese
     defaultModel: 'qwen-vl-plus',
     keyUrl: 'https://bailian.console.aliyun.com/',
     keyHint: '在阿里云百炼控制台开通并创建 API Key',
+  },
+  deepseek: {
+    id: 'deepseek',
+    name: 'DeepSeek · 视觉版',
+    badge: '国内直连',
+    networkNote: '需使用支持图像的模型（如 deepseek-flash），纯文本模型不支持识图',
+    apiFormat: 'openai',
+    defaultBaseUrl: 'https://api.deepseek.com',
+    defaultModel: 'deepseek-flash',
+    keyUrl: 'https://platform.deepseek.com/',
+    keyHint: '在 DeepSeek 开放平台创建 API Key',
   },
   doubao: {
     id: 'doubao',

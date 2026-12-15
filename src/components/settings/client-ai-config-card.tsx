@@ -22,6 +22,7 @@ import { triggerHaptic } from "@/lib/motion";
 const PROVIDER_ORDER: ClientAiProviderId[] = [
   "zhipu",
   "qwen",
+  "deepseek",
   "doubao",
   "siliconflow",
   "gemini",
